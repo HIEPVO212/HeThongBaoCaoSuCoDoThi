@@ -1,0 +1,30 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Dependencies & Build artifacts
+node_modules/
+dist/
+backend/dist/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tsbuildinfo
+
+# Local runtime / hosting state
+.netlify/
+.sync-store.json
+frontend/.sync-store.json
+*.log
+.DS_Store
+
+# Report binaries & internal workspace templates
+*.docx
+*.pptx
+.skill/
+template/

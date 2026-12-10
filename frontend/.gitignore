@@ -1,0 +1,5 @@
+.netlify
+node_modules
+dist
+.sync-store.json
+.DS_Store

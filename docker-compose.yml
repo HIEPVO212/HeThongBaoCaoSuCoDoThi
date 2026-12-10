@@ -1,0 +1,35 @@
+version: '3.9'
+
+services:
+  mssql-2019:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    platform: linux/amd64
+    container_name: dt030-mssql-2019
+    environment:
+      ACCEPT_EULA: 'Y'
+      SA_PASSWORD: '${DB_PASSWORD:-YourStrong@Password2019}'
+      MSSQL_PID: 'Developer'
+    ports:
+      - '1433:1433'
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d
+
+  ai-service:
+    build:
+      context: ./ai-service
+    container_name: dt030-ai-fastapi
+    ports:
+      - '8000:8000'
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+  backend:
+    build:
+      context: ./backend
+    container_name: dt030-backend-nestjs
+    env_file:
+      - ./backend/.env.example
+    ports:
+      - '4000:4000'
+    depends_on:
+      - mssql-2019
+      - ai-service
